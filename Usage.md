@@ -1,5 +1,7 @@
 # Instructions for creating and maintaining Minus80 database  
 
+## Setup  
+
 First download and install miniconda:  
 
 ```bash  
@@ -14,8 +16,11 @@ Create a miniconda environment for the stable LocusPocus release:
 ```bash  
 conda create -n locuspocus python=3 pip
 conda activate locuspocus  
+module load gcc
 pip install locuspocus  
-```
+```  
+
+You may some messages about your PATH, follow these. 
 
 ```bash
 ssh lab
@@ -23,6 +28,7 @@ conda create -n locuspocus python=3 pip
 conda activate locuspocus  
 pip install locuspocus
 export BASE=/home/hirschc1/broha006/miniconda3/envs/locuspocus/
+cd $BASE
 wget http://archive.ubuntu.com/ubuntu/pool/main/i/icu/icu_4.8.1.1.orig.tar.gz
 tar xzf icu_4.8.1.1.orig.tar.gz
 rm -rf icu_4.8.1.1.orig.tar.gz
@@ -39,6 +45,8 @@ pip install --user https://github.com/rogerbinns/apsw/releases/download/3.23.1-r
 --global-option=build --global-option=--enable-all-extensions
 # This seemed to do the trick, the issue is possibly that apsw needs to be installed after icu.  
 ```
+
+## Install HirschLab Fork 
 
 ## Installation
 
