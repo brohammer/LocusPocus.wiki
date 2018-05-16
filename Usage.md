@@ -27,6 +27,7 @@ ssh lab
 conda create -n locuspocus python=3 pip
 conda activate locuspocus  
 pip install locuspocus
+#https://github.com/LinkageIO/Minus80/issues/3 to install a required unicode library.  
 export BASE=/home/hirschc1/broha006/miniconda3/envs/locuspocus/
 cd $BASE
 wget http://archive.ubuntu.com/ubuntu/pool/main/i/icu/icu_4.8.1.1.orig.tar.gz
@@ -39,21 +40,35 @@ make install
 cd $BASE
 rm -rf icu
 
+# I had some weird assembly errors trying to install bcolz via pip, so I ended up installing via conda  
+conda install bcolz
 #I was still getting a libcu.54 error from the apsw. I tried re-installing apsw using pip: 
 pip install --user https://github.com/rogerbinns/apsw/releases/download/3.23.1-r1/apsw-3.23.1-r1.zip \
 --global-option=fetch --global-option=--version --global-option=3.23.1 --global-option=--all \
 --global-option=build --global-option=--enable-all-extensions
-# This seemed to do the trick, the issue is possibly that apsw needs to be installed after icu.  
+# This seemed to do the trick, the issue is possibly that apsw needs to be installed after icu. 
+# I also had a message about msgpack not being installed, which I also did through conda  
+conda install msgpack 
 ```
 
-## Install HirschLab Fork 
+## Install HirschLab Fork
+
+The steps you just took, were to install the stable version of locuspocus, which you may want to use from time to time. 
+I (AB), have written some code that slightly modifies the stable version of locuspocus to do certain things. I will make pull requests to locuspocus so they can be incorporated but there is no guarantee that all of my changes will make it into the stable release since that decision is at the original authors discretion. For this reason, you will need to clone my forked version of the original repository which you can using the following code:    
+
+```bash 
+cd software # or some other dir where you put code  
+git clone 
+cd LocusPocus
+conda install bcolz
+python setup.py install
+# Add these to your python path to python can find them  
+export PYTHONPATH=/home/hirschc1/broha006/LocusPocus:/home/hirschc1/broha006/Minus80  
+```
 
 ## Installation
 
 Make sure you are on lab node and not mesabi before installing.
-
-Follow instructions from https://github.com/LinkageIO/Minus80/issues/3 to install a required unicode library.  
-
 
 
 
