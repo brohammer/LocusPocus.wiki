@@ -1,4 +1,22 @@
 # Instructions for creating and maintaining Minus80 database  
+
+First download and install miniconda:  
+
+```bash  
+wget https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh  
+# Accept defaults...
+bash Miniconda3-latest-Linux-x86_64.sh 
+rm Miniconda3-latest-Linux-x86_64.sh
+```
+
+Create a miniconda environment for the stable LocusPocus release:  
+
+```bash  
+conda create -n locuspocus python=3 pip
+conda activate locuspocus  
+pip install locuspocus  
+```
+
 ```bash
 ssh lab
 conda create -n locuspocus python=3 pip
