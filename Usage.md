@@ -1,5 +1,5 @@
 # Instructions for creating and maintaining Minus80 database  
-```
+```bash
 ssh lab
 conda create -n locuspocus python=3 pip
 conda activate locuspocus  
